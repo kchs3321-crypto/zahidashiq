@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stylish Buttons</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    a.btn {
+      position: relative;
+      padding: 16px 38px;
+      border-radius: 50px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      box-shadow: 0 0 20px rgba(37,117,252,0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.4s ease;
+      background-size: 200% 200%;
+      text-align: center;
+    }
+
+    a.btn:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 0 25px rgba(106,17,203,0.8), 0 0 45px rgba(37,117,252,0.6);
+      background-position: right center;
+    }
+
+    /* animated glow */
+    a.btn::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffff, #ff9900);
+      background-size: 400% 400%;
+      z-index: -1;
+      filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      animation: glowMove 6s linear infinite;
+    }
+
+    a.btn:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes glowMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="btn-row">
+    <a href="https://cv-ten-plum-28.vercel.app" class="btn" target="_blank">Documents</a>
+    <a href="https://zaidpage1.vercel.app" class="btn" target="_blank">Cv 1</a>
+    <a href="https://cvv-wheat.vercel.app" class="btn" target="_blank">Cv 2</a>
+    <a href="https://juttintro.vercel.app" class="btn" target="_blank">Cv 3</a>
+  </div>
+</body>
+</html>
